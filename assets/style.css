@@ -311,7 +311,7 @@ body.festival .wipe.enter, body.club .wipe.enter { transform: none; animation: w
 /* CHF27-logo: in elke rij is één letter uitgerekt */
 .chf { display: inline-flex; flex-direction: column; color: var(--light); line-height: .86; letter-spacing: 0; }
 .chf-row { display: flex; white-space: nowrap; }
-.chf-row span { display: inline-block; transform-origin: 0 50%; transition: transform .7s cubic-bezier(.7,0,.2,1), margin-right .7s cubic-bezier(.7,0,.2,1); }
+.chf-row span { display: inline-block; transform-origin: 0 50%; transition: transform .38s cubic-bezier(.7,0,.2,1), margin-right .38s cubic-bezier(.7,0,.2,1); }
 .chf-block { background: var(--dark); min-height: 92vh; display: flex; align-items: center; justify-content: center; padding: var(--pad); }
 .chf-block .chf { font-size: clamp(64px, 11vw, 200px); }
 .doel-mark .chf { font-size: clamp(34px, 4.4vw, 74px); transform: translateY(-50%); mix-blend-mode: difference; color: #fff; }
@@ -473,3 +473,22 @@ body.festival .wipe.enter, body.club .wipe.enter { transform: none; animation: w
   .tl, .acc-group { grid-template-columns: 1fr; }
   .filters .count { display: none; }
 }
+
+/* ---------- v7 ---------- */
+/* YouTube zonder player-UI: bijgesneden, niet klikbaar, fade-in na laden */
+.yt { position: absolute; inset: 0; overflow: hidden; container-type: size; background: #000; }
+.yt-poster { position: absolute; inset: 0; z-index: 0; }
+.yt iframe {
+  position: absolute; top: 50%; left: 50%; z-index: 1; border: 0; pointer-events: none;
+  width: max(100cqw, 177.78cqh); height: max(100cqh, 56.25cqw);
+  transform: translate(-50%, -50%) scale(1.2);
+  opacity: 0; transition: opacity 1s ease;
+}
+.yt.ready iframe { opacity: 1; }
+.video-block { position: relative; height: calc(100svh - var(--header)); min-height: 420px; background: #000; }
+.video-block .tile-label, .video-link { z-index: 3; }
+.video-link { position: absolute; right: var(--pad); bottom: var(--pad); color: #fff; text-decoration: underline; text-underline-offset: 4px; }
+.tile .yt ~ .tile-label, .tile .yt ~ .tile-text { z-index: 3; }
+
+/* Info in de banner in wit */
+.hero .corner-info, .hero .corner-info .white { color: #fff; }

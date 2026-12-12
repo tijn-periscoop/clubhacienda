@@ -103,7 +103,7 @@
     (document.fonts ? document.fonts.ready : Promise.resolve()).then(go);
     window.addEventListener('resize', go);
     if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      setInterval(() => { step = (step + 1) % text.length; const m = el._m; if (m) apply(m.widths, m.sum, m.target); }, 1600);
+      setInterval(() => { step = (step + 1) % text.length; const m = el._m; if (m) apply(m.widths, m.sum, m.target); }, 650);
     }
   });
 })();
@@ -161,3 +161,8 @@
   });
   window.addEventListener('mousemove', (e) => { prev.style.left = e.clientX + 'px'; prev.style.top = e.clientY + 'px'; });
 })();
+
+// YouTube: pas tonen als de video draait (verbergt de YouTube-titel bij het laden)
+document.querySelectorAll('[data-yt] iframe').forEach((f) => {
+  f.addEventListener('load', () => setTimeout(() => f.parentElement.classList.add('ready'), 2200));
+});
