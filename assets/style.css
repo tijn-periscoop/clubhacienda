@@ -492,3 +492,34 @@ body.festival .wipe.enter, body.club .wipe.enter { transform: none; animation: w
 
 /* Info in de banner in wit */
 .hero .corner-info, .hero .corner-info .white { color: #fff; }
+
+/* ---------- Day / night (zoals tijnbakker.com) ---------- */
+.clock { color: var(--light); opacity: .85; align-self: center; margin-right: 6px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.theme-toggle { width: 34px; height: 34px; display: inline-flex; align-items: center; justify-content: center; color: var(--light); border-radius: 999px; transition: background .2s; }
+.theme-toggle:hover { background: #2a2a2a; }
+.theme-toggle svg { width: 16px; height: 16px; }
+.theme-toggle .i-sun { display: none; }
+html[data-theme="dark"] .theme-toggle .i-sun { display: block; }
+html[data-theme="dark"] .theme-toggle .i-moon { display: none; }
+.header-right { align-items: center; }
+
+.statement, .whatson, .acc, .page-hero, .tile.light, .feature-body, .story-imgs, .menu, .phase, .event, .info-grid, .kv { transition: background-color .5s ease, color .5s ease, border-color .5s ease; }
+
+html[data-theme="dark"] .statement,
+html[data-theme="dark"] .acc,
+html[data-theme="dark"] .story-imgs,
+html[data-theme="dark"] .page-hero:not(.dark):not(.img),
+html[data-theme="dark"] .feature-body,
+html[data-theme="dark"] .menu { background: #101010; color: var(--light); }
+html[data-theme="dark"] .whatson,
+html[data-theme="dark"] .tile.light { background: #1d1d1d !important; color: var(--light); }
+html[data-theme="dark"] .event,
+html[data-theme="dark"] .phase,
+html[data-theme="dark"] .info-grid,
+html[data-theme="dark"] .kv,
+html[data-theme="dark"] .acc details { border-color: rgba(230,230,227,.16) !important; }
+html[data-theme="dark"] .pill.dark { color: var(--light); }
+html[data-theme="dark"] .pill.dark:hover { background: var(--light); color: var(--dark); border-color: var(--light); }
+html[data-theme="dark"] .menu li a:hover { color: var(--accent); }
+
+@media (max-width: 1100px) { .clock { display: none; } }

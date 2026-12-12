@@ -166,3 +166,32 @@
 document.querySelectorAll('[data-yt] iframe').forEach((f) => {
   f.addEventListener('load', () => setTimeout(() => f.parentElement.classList.add('ready'), 2200));
 });
+
+// Day / night + klok (Europe/Amsterdam)
+(function () {
+  const root = document.documentElement;
+  const btns = document.querySelectorAll('[data-theme-toggle]');
+  function label() {
+    const night = root.dataset.theme === 'dark';
+    btns.forEach((b) => { b.setAttribute('aria-label', night ? 'Switch to day mode' : 'Switch to night mode'); b.title = night ? 'Day' : 'Night'; });
+  }
+  if (!root.dataset.theme) root.dataset.theme = 'light';
+  label();
+  btns.forEach((b) => b.addEventListener('click', () => {
+    root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    try { localStorage.setItem('ch-theme', root.dataset.theme); } catch (e) {}
+    label();
+  }));
+  const clocks = document.querySelectorAll('[data-clock]');
+  function tick() {
+    const now = new Date();
+    const t = new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', hourCycle: 'h23', timeZone: 'Europe/Amsterdam' }).format(now);
+    let off = 'UTC+1';
+    try {
+      const p = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Amsterdam', timeZoneName: 'shortOffset' }).formatToParts(now).find((x) => x.type === 'timeZoneName');
+      if (p) off = p.value.replace('GMT', 'UTC');
+    } catch (e) {}
+    clocks.forEach((c) => { c.textContent = t + ' ' + off; });
+  }
+  tick(); setInterval(tick, 10000);
+})();

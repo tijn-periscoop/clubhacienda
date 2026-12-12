@@ -3,7 +3,7 @@
 Gebruik: python3 build.py  (index.html en festival-2027/ worden met de hand bijgehouden)"""
 import os
 
-V = "8"
+V = "9"
 MEDIA = "https://www.club-hacienda.com/media"
 SB = "https://lpfurcegvmpcztxqqxrl.supabase.co/storage/v1/object/public/website/import/beeld"
 WA = "https://chat.whatsapp.com/DWk1pWxGzra1Dl4aD4as7f"
@@ -17,6 +17,7 @@ def head(title, desc):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title>
 <meta name="description" content="{desc}">
+<script>(function(){{try{{var t=localStorage.getItem('ch-theme');if(!t){{var h=+new Intl.DateTimeFormat('en-GB',{{hour:'numeric',hourCycle:'h23',timeZone:'Europe/Amsterdam'}}).format(new Date());t=(h>=20||h<7)?'dark':'light';}}document.documentElement.dataset.theme=t;}}catch(e){{}}}})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter+Tight:wght@900&display=swap" rel="stylesheet">
@@ -47,6 +48,11 @@ def header(active):
     <a href="../festival-2027/" data-target="festival">Festival 27</a>
   </div>
   <div class="header-right">
+    <span class="clock mono" data-clock>--:-- UTC+1</span>
+    <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to night mode" title="Night">
+      <svg class="i-moon" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M13.8 10.2A6.2 6.2 0 0 1 5.8 2.2a6.2 6.2 0 1 0 8 8z"/></svg>
+      <svg class="i-sun" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3.2" fill="currentColor"/><path stroke="currentColor" stroke-width="1.3" stroke-linecap="round" d="M8 1v1.6M8 13.4V15M1 8h1.6M13.4 8H15M3.05 3.05l1.13 1.13M11.82 11.82l1.13 1.13M3.05 12.95l1.13-1.13M11.82 4.18l1.13-1.13"/></svg>
+    </button>
     <a class="pill" href="../festival-2027/#tickets">Tickets</a>
     <button class="pill solid" data-menu>Menu</button>
   </div>
