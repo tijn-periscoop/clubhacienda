@@ -294,7 +294,7 @@ body.festival .wipe.enter, body.club .wipe.enter { transform: none; animation: w
 .hero-split .half:first-child { animation: slideA 1.6s cubic-bezier(.7,0,.2,1) .3s both; }
 .hero-split .half:last-child { animation: slideB 1.6s cubic-bezier(.7,0,.2,1) .3s both; }
 @keyframes slideA { from { transform: translateY(0); } to { transform: translateY(-16%); } }
-@keyframes slideB { from { transform: translateY(0); } to { transform: translateY(12%); } }
+@keyframes slideB { from { transform: translateY(0); } to { transform: translateY(-5%); } }
 
 /* Info-blok in mint met inspringende regels */
 .corner-info {
@@ -339,7 +339,7 @@ body.festival .wipe.enter, body.club .wipe.enter { transform: none; animation: w
 .tt-time.r { text-align: right; }
 .tt-slot {
   background: var(--light); color: var(--dark); margin: 3px 0;
-  display: flex; align-items: center; justify-content: center; text-align: center;
+  display: flex; flex-direction: column; gap: 2px; align-items: center; justify-content: center; text-align: center;
   font-size: clamp(14px, 1.3vw, 19px); line-height: 1.4; letter-spacing: -.01em; padding: 8px;
   transition: background .25s, color .25s;
 }
