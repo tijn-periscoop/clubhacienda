@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter+Tight:wght@900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=4">
+<link rel="stylesheet" href="assets/style.css?v=6">
 </head>
 <body class="club">
 
@@ -16,10 +16,10 @@
   <div class="header-left">
     <a class="brand" href="./">Club <span class="long">Hacienda</span></a>
     <nav class="nav mono">
-      <a href="#events">Events</a>
-      <a href="#editions">Last editions</a>
-      <a href="#story">Our story</a>
-      <a href="#familia">Familia</a>
+      <a href="events/">Events</a>
+      <a href="last-editions/">Last editions</a>
+      <a href="our-story/">Our story</a>
+      <a href="merch/">Merch</a>
     </nav>
   </div>
   <div class="switch" data-active="club" aria-label="Switch between Club and Festival">
@@ -36,12 +36,13 @@
 <div class="menu" aria-hidden="true">
   <button class="pill dark menu-close" data-menu>Close</button>
   <ul>
-    <li><a href="#events">Events</a></li>
+    <li><a href="events/">Events</a></li>
     <li><a href="festival-2027/">Festival 2027</a></li>
-    <li><a href="#editions">Last editions</a></li>
-    <li><a href="#story">Our story</a></li>
-    <li><a href="https://www.club-hacienda.com/festival-merchandise">Merch</a></li>
-    <li><a href="https://www.club-hacienda.com/faq">FAQ</a></li>
+    <li><a href="last-editions/">Last editions</a></li>
+    <li><a href="our-story/">Our story</a></li>
+    <li><a href="contact/">Contact</a></li>
+    <li><a href="merch/">Merch</a></li>
+    <li><a href="faq/">FAQ</a></li>
   </ul>
   <div class="menu-foot mono">
     <a href="https://www.instagram.com/club.hacienda/">Instagram</a>
@@ -54,14 +55,14 @@
 <main>
 
   <!-- Hero: video + giant wordmark (Doel) -->
-  <section class="hero gridlines">
+  <section class="hero">
     <div class="hero-media">
-      <video class="bw" autoplay muted loop playsinline poster="https://www.club-hacienda.com/media/beeld/club-hacienda_webheader_v1-poster-00001.jpg">
+      <video autoplay muted loop playsinline poster="https://www.club-hacienda.com/media/beeld/club-hacienda_webheader_v1-poster-00001.jpg">
         <source src="https://www.club-hacienda.com/media/video/club-hacienda_webheader_v1-transcode.webm" type="video/webm">
         <source src="https://www.club-hacienda.com/media/video/club-hacienda_webheader_v1-transcode.mp4" type="video/mp4">
       </video>
     </div>
-    <h1 class="stack-title"><span>Club</span><span>Hacienda</span></h1>
+    <h1 class="stack-title bl"><span>Club</span><span>Hacienda</span></h1>
     <div class="corner-info">
       <div>Club.Hacienda</div>
       <div class="in1">Groovy since 2019</div>
@@ -83,7 +84,7 @@
       <span class="tile-label mono">Festival · No. 3</span>
       <div class="tile-text h-l u">Club Hacienda Festival 2027</div>
     </a>
-    <a class="tile" href="https://www.club-hacienda.com/our-story">
+    <a class="tile" href="our-story/">
       <img src="https://www.club-hacienda.com/media/festival-2027/wall-02.webp" alt="DJs laughing behind the decks" loading="lazy">
       <span class="tile-label mono">Our story</span>
       <div class="tile-text h-l u">More than just a place to party</div>
@@ -115,21 +116,20 @@
   <section class="rows" id="editions">
     <div class="rows-head">
       <h2 class="h-xl">Last editions</h2>
-      <a class="mono u" href="https://www.club-hacienda.com/last-editions">View all</a>
+      <a class="mono u" href="last-editions/">View all</a>
     </div>
-    <a class="row" href="https://www.club-hacienda.com/last-editions"><span class="mono">28.11.2026</span><span class="name">Club Hacienda × Luca v/d Hombergh</span><span class="mono loc">Kazerneterrein Venlo</span><span class="mono status">Sold out</span></a>
-    <a class="row" href="https://www.club-hacienda.com/last-editions"><span class="mono">18.07.2026</span><span class="name">Club Hacienda Festival 2026</span><span class="mono loc">Stadion VVV-Venlo</span><span class="mono status">Edition 2</span></a>
-    <a class="row" href="https://www.club-hacienda.com/last-editions"><span class="mono">26.09.2025</span><span class="name">Club Hacienda</span><span class="mono loc">Foodhall MOUT</span><span class="mono status">Sold out</span></a>
-    <a class="row" href="https://www.club-hacienda.com/last-editions"><span class="mono">19.07.2025</span><span class="name">Club Hacienda Festival 2025</span><span class="mono loc">Stadion VVV-Venlo</span><span class="mono status">Sold out</span></a>
-    <a class="row" href="https://www.club-hacienda.com/last-editions"><span class="mono">11.04.2025</span><span class="name">Luca v/d Hombergh All Night Long</span><span class="mono loc">Foodhall MOUT</span><span class="mono status">Sold out</span></a>
-    <a class="row" href="https://www.club-hacienda.com/last-editions"><span class="mono">08.11.2024</span><span class="name">Club Hacienda</span><span class="mono loc">Foodhall MOUT</span><span class="mono status">Sold out</span></a>
-    <a class="row" href="https://www.club-hacienda.com/last-editions"><span class="mono">20.07.2024</span><span class="name">Club Hacienda // Sunset Sail</span><span class="mono loc">Venlo</span><span class="mono status">Sold out</span></a>
-    <a class="row" href="https://www.club-hacienda.com/last-editions"><span class="mono">05.04.2024</span><span class="name">Club Hacienda</span><span class="mono loc">Foodhall MOUT</span><span class="mono status">Sold out</span></a>
+    <a class="row" href="last-editions/"><span class="mono">28.11.2026</span><span class="name">Club Hacienda × Luca v/d Hombergh</span><span class="mono loc">Kazerneterrein Venlo</span><span class="mono status">Sold out</span></a>
+    <a class="row" href="last-editions/"><span class="mono">18.07.2026</span><span class="name">Club Hacienda Festival 2026</span><span class="mono loc">Stadion VVV-Venlo</span><span class="mono status">Edition 2</span></a>
+    <a class="row" href="last-editions/"><span class="mono">26.09.2025</span><span class="name">Club Hacienda</span><span class="mono loc">Foodhall MOUT</span><span class="mono status">Sold out</span></a>
+    <a class="row" href="last-editions/"><span class="mono">19.07.2025</span><span class="name">Club Hacienda Festival 2025</span><span class="mono loc">Stadion VVV-Venlo</span><span class="mono status">Sold out</span></a>
+    <a class="row" href="last-editions/"><span class="mono">11.04.2025</span><span class="name">Luca v/d Hombergh All Night Long</span><span class="mono loc">Foodhall MOUT</span><span class="mono status">Sold out</span></a>
+    <a class="row" href="last-editions/"><span class="mono">08.11.2024</span><span class="name">Club Hacienda</span><span class="mono loc">Foodhall MOUT</span><span class="mono status">Sold out</span></a>
+    <a class="row" href="last-editions/"><span class="mono">20.07.2024</span><span class="name">Club Hacienda // Sunset Sail</span><span class="mono loc">Venlo</span><span class="mono status">Sold out</span></a>
+    <a class="row" href="last-editions/"><span class="mono">05.04.2024</span><span class="name">Club Hacienda</span><span class="mono loc">Foodhall MOUT</span><span class="mono status">Sold out</span></a>
   </section>
 
   <!-- Doel grid with sticky mark -->
   <section class="doel" id="familia">
-    <div class="doel-mark"><div class="chf" data-chf="CLUB" data-rows="1">CLUB</div></div>
     <div class="split">
       <div class="tile"><img src="https://www.club-hacienda.com/media/festival-2027/wall-03.webp" alt="Speaker towers in purple light above the crowd" loading="lazy"></div>
       <div class="tile dark">
@@ -152,16 +152,16 @@
 
 <footer class="site-footer">
   <div class="footer-cols mono">
-    <div><span class="mono-sm">Club</span><a href="#events">Events</a><a href="#editions">Last editions</a><a href="#story">Our story</a><a href="https://www.club-hacienda.com/festival-merchandise">Merch</a></div>
+    <div><span class="mono-sm">Club</span><a href="events/">Events</a><a href="last-editions/">Last editions</a><a href="our-story/">Our story</a><a href="merch/">Merch</a></div>
     <div><span class="mono-sm">Festival</span><a href="festival-2027/">Festival 2027</a><a href="festival-2027/#tickets">Tickets</a><a href="festival-2027/#info">Info</a></div>
     <div><span class="mono-sm">Follow</span><a href="https://www.instagram.com/club.hacienda/">Instagram</a><a href="https://www.tiktok.com/@club.hacienda">TikTok</a><a href="https://www.youtube.com/@CLUB.HACIENDA">YouTube</a><a href="https://www.linkedin.com/company/hacienda-events/">LinkedIn</a></div>
-    <div><span class="mono-sm">Help</span><a href="https://www.club-hacienda.com/faq">FAQ</a><a href="https://www.club-hacienda.com/contact">Contact</a></div>
+    <div><span class="mono-sm">Help</span><a href="faq/">FAQ</a><a href="contact/">Contact</a></div>
   </div>
   <div class="footer-word">Club Hacienda</div>
   <div class="footer-base mono-sm"><span>© 2026 Club Hacienda</span><span>Venlo</span></div>
 </footer>
 
 <div class="wipe"></div>
-<script src="assets/site.js?v=4"></script>
+<script src="assets/site.js?v=6"></script>
 </body>
 </html>

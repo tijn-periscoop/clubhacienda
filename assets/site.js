@@ -107,3 +107,57 @@
     }
   });
 })();
+
+// Festival hero: alles boven de cursor wordt horizontaal motion-blurred
+(function () {
+  const hero = document.querySelector('[data-mblur]');
+  if (!hero) return;
+  const layer = hero.querySelector('.blur-layer');
+  const base = hero.querySelector('.v-base');
+  const blur = hero.querySelector('.v-blur');
+  // video's synchroon houden
+  setInterval(() => { if (base && blur && Math.abs(base.currentTime - blur.currentTime) > 0.12) blur.currentTime = base.currentTime; }, 500);
+  const canHover = window.matchMedia('(hover: hover)').matches;
+  let target = canHover ? 0 : 50, cur = 0;
+  if (canHover) {
+    hero.addEventListener('mousemove', (e) => {
+      const r = hero.getBoundingClientRect();
+      target = Math.max(0, Math.min(100, ((e.clientY - r.top) / r.height) * 100));
+    });
+    hero.addEventListener('mouseenter', (e) => { const r = hero.getBoundingClientRect(); target = ((e.clientY - r.top) / r.height) * 100; });
+    hero.addEventListener('mouseleave', () => { target = 0; });
+  }
+  (function tick() {
+    cur += (target - cur) * 0.12;
+    layer.style.clipPath = `inset(0 0 ${100 - cur}% 0)`;
+    requestAnimationFrame(tick);
+  })();
+})();
+
+// Last editions: filter + cursor-preview
+(function () {
+  const list = document.querySelector('.ed-list');
+  if (!list) return;
+  const btns = document.querySelectorAll('.filters button');
+  const count = document.querySelector('.filters .count');
+  function apply(city) {
+    let n = 0;
+    list.querySelectorAll('.ed').forEach((r) => { const show = city === 'all' || r.dataset.city === city; r.classList.toggle('hide', !show); if (show) n++; });
+    list.querySelectorAll('.ed-year').forEach((y) => {
+      let el = y.nextElementSibling, any = false;
+      while (el && !el.classList.contains('ed-year')) { if (!el.classList.contains('hide')) any = true; el = el.nextElementSibling; }
+      y.style.display = any ? '' : 'none';
+    });
+    if (count) count.textContent = n + ' editions';
+  }
+  btns.forEach((b) => b.addEventListener('click', () => { btns.forEach((x) => x.classList.toggle('on', x === b)); apply(b.dataset.city); }));
+  apply('all');
+  const prev = document.querySelector('.cursor-preview');
+  const img = prev && prev.querySelector('img');
+  if (!prev) return;
+  list.querySelectorAll('.ed').forEach((r) => {
+    r.addEventListener('mouseenter', () => { img.src = r.dataset.img; prev.classList.add('on'); });
+    r.addEventListener('mouseleave', () => prev.classList.remove('on'));
+  });
+  window.addEventListener('mousemove', (e) => { prev.style.left = e.clientX + 'px'; prev.style.top = e.clientY + 'px'; });
+})();

@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter+Tight:wght@900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/style.css?v=4">
+<link rel="stylesheet" href="../assets/style.css?v=6">
 </head>
 <body class="festival">
 
@@ -52,13 +52,24 @@
 
 <main>
 
-  <!-- Hero: verschoven zwart-wit beeldvlakken + raster + gestapelde titel (poster) -->
-  <section class="hero gridlines">
-    <div class="hero-split">
-      <div class="half"><img class="bw" src="https://www.club-hacienda.com/media/festival-2027/wall-03.webp" alt="Speaker towers above the crowd"></div>
-      <div class="half"><img class="bw" src="https://www.club-hacienda.com/media/festival-2027/wall-03.webp" alt=""></div>
+  <!-- Hero: video; bij hover wordt het deel boven de cursor horizontaal motion-blurred -->
+  <section class="hero fhero" data-mblur>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <filter id="mblur" x="-10%" y="0%" width="120%" height="100%" color-interpolation-filters="sRGB">
+        <feGaussianBlur stdDeviation="70 0" edgeMode="duplicate"/>
+      </filter>
+    </svg>
+    <video class="v-base" autoplay muted loop playsinline poster="https://www.club-hacienda.com/media/beeld/club-hacienda_webheader_v1-poster-00001.jpg">
+      <source src="https://www.club-hacienda.com/media/video/club-hacienda_webheader_v1-transcode.webm" type="video/webm">
+      <source src="https://www.club-hacienda.com/media/video/club-hacienda_webheader_v1-transcode.mp4" type="video/mp4">
+    </video>
+    <div class="blur-layer" aria-hidden="true">
+      <video class="v-blur" autoplay muted loop playsinline poster="https://www.club-hacienda.com/media/beeld/club-hacienda_webheader_v1-poster-00001.jpg">
+        <source src="https://www.club-hacienda.com/media/video/club-hacienda_webheader_v1-transcode.webm" type="video/webm">
+        <source src="https://www.club-hacienda.com/media/video/club-hacienda_webheader_v1-transcode.mp4" type="video/mp4">
+      </video>
     </div>
-    <h1 class="stack-title"><span>Club</span><span>Hacienda</span><span>Festival</span><span>2027</span></h1>
+    <h1 class="hero-chf"><span class="sr">Club Hacienda Festival 2027</span><div class="chf" data-chf="CHF27" data-rows="1" aria-hidden="true">CHF27</div></h1>
     <div class="corner-info">
       <div>Club.Hacienda Festival</div>
       <div class="in1">Parking P1 VVV-Venlo</div>
@@ -73,16 +84,11 @@
     <p class="h-xl reveal">One day of house music between the containers in Venlo, one hour longer than before.</p>
   </section>
 
-  <!-- CHF27 logo -->
-  <section class="chf-block" aria-label="CHF27">
-    <div class="chf" data-chf="CHF27" data-rows="3">CHF27</div>
-  </section>
-
   <!-- Tickets -->
   <section class="whatson" id="tickets">
     <div class="rows-head" style="padding-bottom:30px">
       <h2 class="h-xl">Tickets</h2>
-      <a class="mono u" href="https://www.club-hacienda.com/faq">Ticket FAQ</a>
+      <a class="mono u" href="../faq/">Ticket FAQ</a>
     </div>
     <div class="phase closed">
       <span class="mono">Until 07.12.2026</span>
@@ -125,32 +131,22 @@
     </div>
   </section>
 
-  <!-- Stages -->
+  <!-- Stages: drie kolommen -->
   <section class="rows" id="stages" style="padding-top:clamp(40px,6vw,90px)">
-    <div class="rows-head"><h2 class="h-xl">Three stages</h2><span class="mono">01 — 03</span></div>
+    <div class="rows-head"><h2 class="h-xl">Three stages</h2><span class="mono" style="max-width:30ch;text-align:right">New in 2027: a courtyard and one extra hour of music</span></div>
   </section>
-  <section class="split">
-    <div class="tile">
-      <img src="https://www.club-hacienda.com/media/festival-2027/wall-01.webp" alt="Crowd dancing in front of the main stage in daylight" loading="lazy">
-      <span class="tile-label mono">01 · Main floor</span>
-      <div class="tile-text"><div class="h-l">Primera</div><p class="mono" style="text-transform:none;margin-top:10px;max-width:40ch">Surrounded by containers, we go faster and higher in BPM here. Same story, new year.</p></div>
+  <section class="stages3">
+    <div class="stage">
+      <div class="stage-img"><img src="https://www.club-hacienda.com/media/festival-2027/wall-01.webp" alt="Crowd dancing in front of the main stage in daylight" loading="lazy"></div>
+      <div class="stage-body"><span class="mono">01 · Main floor</span><div class="h-l">Primera</div><p>Surrounded by containers, we go faster and higher in BPM here. Same story, new year.</p></div>
     </div>
-    <div class="tile">
-      <img src="https://www.club-hacienda.com/media/festival-2027/wall-09.webp" alt="Crowd with raised hands in purple light" loading="lazy">
-      <span class="tile-label mono">02 · Deeper</span>
-      <div class="tile-text"><div class="h-l">Segunda</div><p class="mono" style="text-transform:none;margin-top:10px;max-width:40ch">The floor for diggers, b2b sets and the house music we are known and loved for. House music all day long.</p></div>
+    <div class="stage">
+      <div class="stage-img"><img src="https://www.club-hacienda.com/media/festival-2027/wall-09.webp" alt="Crowd with raised hands in purple light" loading="lazy"></div>
+      <div class="stage-body"><span class="mono">02 · Deeper</span><div class="h-l">Segunda</div><p>The floor for diggers, b2b sets and the house music we are known and loved for. House music all day long.</p></div>
     </div>
-  </section>
-  <section class="split">
-    <div class="tile">
-      <img src="https://www.club-hacienda.com/media/festival-2027/wall-04.webp" alt="Silhouettes dancing under orange flags" loading="lazy">
-      <span class="tile-label mono">03 · New</span>
-      <div class="tile-text"><div class="h-l">Patio</div><p class="mono" style="text-transform:none;margin-top:10px;max-width:40ch">Our new courtyard. Open air, shade and sun. Warm grooves for the early hours and a place to catch your breath.</p></div>
-    </div>
-    <div class="tile light">
-      <span class="mono">New in 2027</span>
-      <p class="h-l">Three stages, a new courtyard and one extra hour of music.</p>
-      <a class="pill dark" style="align-self:flex-start" href="#tickets">Get tickets</a>
+    <div class="stage">
+      <div class="stage-img"><img src="https://www.club-hacienda.com/media/festival-2027/wall-04.webp" alt="Silhouettes dancing under orange flags" loading="lazy"></div>
+      <div class="stage-body"><span class="mono">03 · New</span><div class="h-l">Patio</div><p>Our new courtyard. Open air, shade and sun. Warm grooves for the early hours and a place to catch your breath.</p></div>
     </div>
   </section>
 
@@ -179,7 +175,6 @@
 
   <!-- Photo wall (Doel) with sticky mark -->
   <section class="doel" id="about">
-    <div class="doel-mark"><div class="chf" data-chf="CHF27" data-rows="1">CHF27</div></div>
     <div class="split">
       <div class="tile"><img src="https://www.club-hacienda.com/media/festival-2027/wall-05.webp" alt="Visitors between the containers in the afternoon" loading="lazy"></div>
       <div class="tile dark">
@@ -216,15 +211,15 @@
 <footer class="site-footer">
   <div class="footer-cols mono">
     <div><span class="mono-sm">Festival</span><a href="#tickets">Tickets</a><a href="#lineup">Line-up</a><a href="#stages">Stages</a><a href="#info">Info</a></div>
-    <div><span class="mono-sm">Club</span><a href="../">Club Hacienda</a><a href="../#editions">Last editions</a><a href="../#story">Our story</a></div>
+    <div><span class="mono-sm">Club</span><a href="../">Club Hacienda</a><a href="../last-editions/">Last editions</a><a href="../our-story/">Our story</a></div>
     <div><span class="mono-sm">Follow</span><a href="https://www.instagram.com/club.hacienda/">Instagram</a><a href="https://www.tiktok.com/@club.hacienda">TikTok</a><a href="https://www.youtube.com/@CLUB.HACIENDA">YouTube</a></div>
-    <div><span class="mono-sm">Help</span><a href="https://www.club-hacienda.com/faq">FAQ</a><a href="https://www.club-hacienda.com/contact">Contact</a></div>
+    <div><span class="mono-sm">Help</span><a href="../faq/">FAQ</a><a href="../contact/">Contact</a></div>
   </div>
   <div class="footer-word">Festival 2027</div>
   <div class="footer-base mono-sm"><span>© 2027 Club Hacienda Festival</span><span>Venlo</span></div>
 </footer>
 
 <div class="wipe"></div>
-<script src="../assets/site.js?v=4"></script>
+<script src="../assets/site.js?v=6"></script>
 </body>
 </html>
