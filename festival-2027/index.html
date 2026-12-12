@@ -19,6 +19,7 @@
       <a href="#tickets">Tickets</a>
       <a href="#lineup">Line-up</a>
       <a href="#stages">Stages</a>
+      <a href="#timetable">Timetable</a>
       <a href="#info">Info</a>
     </nav>
   </div>
@@ -39,6 +40,7 @@
     <li><a href="#tickets">Tickets</a></li>
     <li><a href="#lineup">Line-up</a></li>
     <li><a href="#stages">Stages</a></li>
+    <li><a href="#timetable">Timetable</a></li>
     <li><a href="#about">About</a></li>
     <li><a href="#info">Info</a></li>
     <li><a href="../">Club Hacienda</a></li>
@@ -50,24 +52,30 @@
 
 <main>
 
-  <!-- Hero (Doel): photo + giant overlapping year + corner info -->
-  <section class="hero">
-    <div class="hero-media">
-      <img src="https://www.club-hacienda.com/media/festival-2027/hero-trap.webp" alt="Club Hacienda Festival crowd">
+  <!-- Hero: verschoven zwart-wit beeldvlakken + raster + gestapelde titel (poster) -->
+  <section class="hero gridlines">
+    <div class="hero-split">
+      <div class="half"><img class="bw" src="https://www.club-hacienda.com/media/festival-2027/wall-03.webp" alt="Speaker towers above the crowd"></div>
+      <div class="half"><img class="bw" src="https://www.club-hacienda.com/media/festival-2027/wall-03.webp" alt=""></div>
     </div>
-    <span class="hero-tag mono">The Third One</span>
-    <div class="hero-corner">
-      <span>Club Hacienda</span><span>No. 3</span>
-      <span>Festival</span><span>17.07.27</span>
-      <span>VVV-Venlo</span><span>13–01</span>
+    <h1 class="stack-title"><span>Club</span><span>Hacienda</span><span>Festival</span><span>2027</span></h1>
+    <div class="corner-info">
+      <div>Club.Hacienda Festival</div>
+      <div class="in1">Parking P1 VVV-Venlo</div>
+      <div class="row2"><span>17.07.2027</span><span class="white">13:00–01:00</span></div>
+      <div class="in2 white">clubhacienda.com</div>
     </div>
-    <h1 class="hero-word giant">Fest 27</h1>
   </section>
 
   <!-- Statement -->
   <section class="statement">
     <span class="mono">17.07.2027 — Stadion VVV-Venlo — Parking P1</span>
     <p class="h-xl reveal">One day of house music between the containers in Venlo, one hour longer than before.</p>
+  </section>
+
+  <!-- CHF27 logo -->
+  <section class="chf-block" aria-label="CHF27">
+    <div class="chf" data-chf="CHF27" data-rows="3">CHF27</div>
   </section>
 
   <!-- Tickets -->
@@ -146,9 +154,32 @@
     </div>
   </section>
 
+  <!-- Timetable -->
+  <section class="timetable" id="timetable">
+    <div class="tt-bg"><img src="https://www.club-hacienda.com/media/festival-2027/wall-07.webp" alt="" loading="lazy"></div>
+    <div class="tt-inner">
+      <div class="tt-head">
+        <h2 class="h-l" style="color:var(--light)">Timetable</h2>
+        <div class="corner-info">
+          <div>Club.Hacienda Festival</div>
+          <div class="in1">Parking P1 VVV-Venlo</div>
+          <div class="row2"><span>17.07.2027</span><span class="white">13:00–01:00</span></div>
+          <div class="in2 white">clubhacienda.com</div>
+        </div>
+      </div>
+      <div class="tt-grid">
+        <div class="pill-l" style="grid-column:2;grid-row:1">Primera</div>
+        <div class="pill-l" style="grid-column:3;grid-row:1">Segunda</div>
+        <div class="pill-l" style="grid-column:4;grid-row:1">Patio</div>
+        <span class="tt-time" style="grid-column:1;grid-row:3">12:00</span><span class="tt-time r" style="grid-column:5;grid-row:3">12:00</span><span class="tt-time" style="grid-column:1;grid-row:7">14:00</span><span class="tt-time r" style="grid-column:5;grid-row:7">14:00</span><span class="tt-time" style="grid-column:1;grid-row:11">16:00</span><span class="tt-time r" style="grid-column:5;grid-row:11">16:00</span><span class="tt-time" style="grid-column:1;grid-row:15">18:00</span><span class="tt-time r" style="grid-column:5;grid-row:15">18:00</span><span class="tt-time" style="grid-column:1;grid-row:19">20:00</span><span class="tt-time r" style="grid-column:5;grid-row:19">20:00</span><span class="tt-time" style="grid-column:1;grid-row:23">22:00</span><span class="tt-time r" style="grid-column:5;grid-row:23">22:00</span><span class="tt-time" style="grid-column:1;grid-row:27">00:00</span><span class="tt-time r" style="grid-column:5;grid-row:27">00:00</span><span class="tt-time" style="grid-column:1;grid-row:31">02:00</span><span class="tt-time r" style="grid-column:5;grid-row:31">02:00</span>
+        <div class="tt-slot" style="grid-column:2;grid-row:5/9">TBA<small>13:00–15:00</small></div><div class="tt-slot" style="grid-column:2;grid-row:9/15">TBA<small>15:00–18:00</small></div><div class="tt-slot" style="grid-column:2;grid-row:15/21">TBA<small>18:00–21:00</small></div><div class="tt-slot" style="grid-column:2;grid-row:21/25">TBA<small>21:00–23:00</small></div><div class="tt-slot" style="grid-column:2;grid-row:25/29">TBA<small>23:00–01:00</small></div><div class="tt-slot" style="grid-column:3;grid-row:5/9">TBA<small>13:00–15:00</small></div><div class="tt-slot" style="grid-column:3;grid-row:9/15">TBA<small>15:00–18:00</small></div><div class="tt-slot" style="grid-column:3;grid-row:15/21">TBA<small>18:00–21:00</small></div><div class="tt-slot" style="grid-column:3;grid-row:21/29">TBA<small>21:00–01:00</small></div><div class="tt-slot" style="grid-column:4;grid-row:11/15">TBA<small>16:00–18:00</small></div><div class="tt-slot" style="grid-column:4;grid-row:15/21">TBA<small>18:00–21:00</small></div><div class="tt-slot" style="grid-column:4;grid-row:21/25">TBA<small>21:00–23:00</small></div><div class="tt-slot" style="grid-column:4;grid-row:25/29">TBA<small>23:00–01:00</small></div>
+      </div>
+    </div>
+  </section>
+
   <!-- Photo wall (Doel) with sticky mark -->
   <section class="doel" id="about">
-    <div class="doel-mark"><span>CH27</span></div>
+    <div class="doel-mark"><div class="chf" data-chf="CHF27" data-rows="1">CHF27</div></div>
     <div class="split">
       <div class="tile"><img src="https://www.club-hacienda.com/media/festival-2027/wall-05.webp" alt="Visitors between the containers in the afternoon" loading="lazy"></div>
       <div class="tile dark">

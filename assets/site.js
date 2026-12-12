@@ -60,3 +60,50 @@
     })
   );
 })();
+
+// CHF27-logo: één uitgerekte letter per rij, loopt door het woord
+(function () {
+  document.querySelectorAll('[data-chf]').forEach((el) => {
+    const text = el.dataset.chf;
+    const rows = parseInt(el.dataset.rows || '3', 10);
+    el.innerHTML = '';
+    const rowEls = [];
+    for (let r = 0; r < rows; r++) {
+      const row = document.createElement('div');
+      row.className = 'chf-row';
+      [...text].forEach((ch) => { const s = document.createElement('span'); s.textContent = ch; row.appendChild(s); });
+      el.appendChild(row); rowEls.push(row);
+    }
+    let step = 0;
+    function layout() {
+      rowEls.forEach((row, r) => {
+        const spans = [...row.children];
+        spans.forEach((s) => { s.style.transition = 'none'; s.style.transform = ''; s.style.marginRight = ''; });
+      });
+      const widths = [...rowEls[0].children].map((s) => s.getBoundingClientRect().width);
+      const sum = widths.reduce((a, b) => a + b, 0);
+      const target = sum * 1.32;
+      requestAnimationFrame(() => apply(widths, sum, target));
+      el._m = { widths, sum, target };
+    }
+    function apply(widths, sum, target) {
+      rowEls.forEach((row, r) => {
+        const i = (step + r) % text.length;
+        [...row.children].forEach((s, j) => {
+          s.style.transition = '';
+          if (j === i) {
+            const k = (target - (sum - widths[j])) / widths[j];
+            s.style.transform = `scaleX(${k})`;
+            s.style.marginRight = `${widths[j] * (k - 1)}px`;
+          } else { s.style.transform = 'scaleX(1)'; s.style.marginRight = '0px'; }
+        });
+      });
+    }
+    const go = () => { layout(); };
+    (document.fonts ? document.fonts.ready : Promise.resolve()).then(go);
+    window.addEventListener('resize', go);
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setInterval(() => { step = (step + 1) % text.length; const m = el._m; if (m) apply(m.widths, m.sum, m.target); }, 1600);
+    }
+  });
+})();
