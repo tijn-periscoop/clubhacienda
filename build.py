@@ -3,7 +3,7 @@
 Gebruik: python3 build.py  (index.html en festival-2027/ worden met de hand bijgehouden)"""
 import os
 
-V = "7"
+V = "8"
 MEDIA = "https://www.club-hacienda.com/media"
 SB = "https://lpfurcegvmpcztxqqxrl.supabase.co/storage/v1/object/public/website/import/beeld"
 WA = "https://chat.whatsapp.com/DWk1pWxGzra1Dl4aD4as7f"
