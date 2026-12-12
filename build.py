@@ -258,7 +258,7 @@ page("merch", "Merch — Club Hacienda", "Limited Club Hacienda merch collection
   <section class="products">
     <div class="product"><div class="pimg"><img src="{MEDIA}/beeld/shoot-merch-v-post-carrou-08.webp" alt="Club Hacienda T-shirt" loading="lazy"></div><div class="pbody"><span class="h-m">T-Shirt</span><span class="mono">€39.95</span></div></div>
     <div class="product"><div class="pimg"><img src="{MEDIA}/beeld/merch.webp" alt="Club Hacienda Longsleeve" loading="lazy"></div><div class="pbody"><span class="h-m">Longsleeve</span><span class="mono">€49.95</span></div></div>
-    <div class="product"><div class="pimg"><img src="{MEDIA}/beeld/hacienda-bag.webp" alt="Club Hacienda bag" loading="lazy"></div><div class="pbody"><span class="h-m">Bag</span><span class="mono">At the festival</span></div></div>
+    <div class="product"><div class="pimg"><img src="{MEDIA}/beeld/hacienda-bag.webp" alt="Club Hacienda merch campaign in Venlo" loading="lazy"></div><div class="pbody"><span class="h-m">Campaign</span><span class="mono">Shot in Venlo</span></div></div>
   </section>
   <section class="split">
     <div class="tile dark" style="min-height:36vw">
